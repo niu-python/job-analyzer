@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>招聘数据分析工具 - 主界面</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Microsoft YaHei', 'SimHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 40px;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .menu-item {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 12px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-color: #667eea;
+        }
+        .menu-item.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .menu-number {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            opacity: 0.3;
+        }
+        .menu-item.active .menu-number {
+            opacity: 0.5;
+        }
+        .menu-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .menu-desc {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        .stats-section {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+        .stats-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .stat-value {
+            font-size: 36px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+        .footer {
+            background: #f8f9fa;
+            padding: 20px 40px;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>招聘数据分析工具 v1.0</h1>
+            <p>采集招聘数据，分析薪资分布、技能热度、地区分布</p>
+        </div>
+
+        <div class="content">
+            <div class="menu-grid">
+                <div class="menu-item active">
+                    <div class="menu-number">1</div>
+                    <div class="menu-title">采集招聘数据</div>
+                    <div class="menu-desc">支持多平台数据采集，自定义关键词和城市</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-number">2</div>
+                    <div class="menu-title">分析薪资分布</div>
+                    <div class="menu-desc">平均薪资、薪资区间、薪资分布统计</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-number">3</div>
+                    <div class="menu-title">分析地区分布</div>
+                    <div class="menu-desc">各城市职位数量分布，热门城市排行</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-number">4</div>
+                    <div class="menu-title">生成完整报告</div>
+                    <div class="menu-desc">一键生成多维度分析报告，支持导出</div>
+                </div>
+            </div>
+
+            <div class="stats-section">
+                <div class="stats-title">数据概览</div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">1,250</div>
+                        <div class="stat-label">采集职位数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">25.8K</div>
+                        <div class="stat-label">平均薪资</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">15</div>
+                        <div class="stat-label">覆盖城市</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">分析维度</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            数据更新时间：2026-05-20 18:00:00 | 支持平台：Boss直聘、拉勾、智联招聘
+        </div>
+    </div>
+</body>
+</html>
